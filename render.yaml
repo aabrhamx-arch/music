@@ -1,0 +1,89 @@
+services:
+  - type: web
+    name: ethio-music-hub
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /up
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        generateValue: true
+      - key: APP_URL
+        fromService:
+          name: ethio-music-hub
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: info
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        sync: false
+      - key: DB_SSLMODE
+        value: require
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: database
+      - key: FILESYSTEM_DISK
+        value: neon
+      - key: NEON_STORAGE_ACCESS_KEY_ID
+        sync: false
+      - key: NEON_STORAGE_SECRET_ACCESS_KEY
+        sync: false
+      - key: NEON_STORAGE_ENDPOINT
+        sync: false
+      - key: NEON_STORAGE_REGION
+        sync: false
+      - key: NEON_STORAGE_BUCKET
+        value: ethio-music-hub-assets
+      - key: YOUTUBE_API_KEY
+        sync: false
+      - key: ADMIN_COLLECTOR_TOKEN
+        generateValue: true
+      - key: COLLECTOR_INTERVAL
+        value: "0 */6 * * *"
+
+  - type: cron
+    name: ethio-music-hub-collector
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    dockerCommand: php artisan music:collect --max-queries=3
+    schedule: "0 */6 * * *"
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_KEY
+        fromService:
+          name: ethio-music-hub
+          type: web
+          envVarKey: APP_KEY
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        fromService:
+          name: ethio-music-hub
+          type: web
+          envVarKey: DB_URL
+      - key: DB_SSLMODE
+        value: require
+      - key: YOUTUBE_API_KEY
+        fromService:
+          name: ethio-music-hub
+          type: web
+          envVarKey: YOUTUBE_API_KEY
