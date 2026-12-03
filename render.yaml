@@ -19,6 +19,8 @@ services:
           name: ethio-music-hub
           type: web
           envVarKey: RENDER_EXTERNAL_URL
+      - key: PORT
+        value: "10000"
       - key: LOG_CHANNEL
         value: stderr
       - key: LOG_LEVEL

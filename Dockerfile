@@ -5,6 +5,8 @@ RUN apt-get update \
     && docker-php-ext-install curl mbstring opcache pdo_pgsql \
     && a2enmod headers rewrite \
     && sed -ri 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available/*.conf \
+    && sed -ri 's/Listen 80/Listen 10000/' /etc/apache2/ports.conf \
+    && sed -ri 's/<VirtualHost \*:80>/<VirtualHost *:10000>/' /etc/apache2/sites-available/000-default.conf \
     && sed -ri 's/AllowOverride None/AllowOverride All/' /etc/apache2/apache2.conf \
     && rm -rf /var/lib/apt/lists/*
 
@@ -23,6 +25,6 @@ ENV APP_ENV=production \
     APP_DEBUG=false \
     LOG_CHANNEL=stderr
 
-EXPOSE 80
+EXPOSE 10000
 
 CMD ["sh", "-c", "php artisan migrate --force && php artisan db:seed --class=ApprovedCatalogSeeder --force && php artisan optimize && apache2-foreground"]
