@@ -29,6 +29,14 @@ services:
         value: pgsql
       - key: DB_URL
         sync: false
+      - key: DB_POOLED
+        value: "true"
+      - key: DB_DIRECT_HOST
+        sync: false
+      - key: DB_DIRECT_PORT
+        value: "5432"
+      - key: DB_DIRECT_SSLMODE
+        value: require
       - key: DB_SSLMODE
         value: require
       - key: SESSION_DRIVER
@@ -82,6 +90,8 @@ services:
           name: ethio-music-hub
           type: web
           envVarKey: DB_URL
+      - key: DB_POOLED
+        value: "true"
       - key: DB_SSLMODE
         value: require
       - key: YOUTUBE_API_KEY
