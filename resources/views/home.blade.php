@@ -79,6 +79,9 @@
 
         <section class="quick-filters" aria-label="Ethiopian YouTube catalog filters">
           <button class="chip active" data-filter="All" data-filter-type="all" data-i18n="allMusic">All music</button>
+          <button class="chip" data-filter="trusted" data-filter-type="source" data-i18n="trustedSources">Trusted artists &amp; publishers</button>
+          <button class="chip" data-filter="popular" data-filter-type="source" data-i18n="popularChannels">Popular channels</button>
+          <button class="chip" data-filter="classic" data-filter-type="era" data-i18n="classicMusic">Classic music</button>
           <span class="catalog-filters" id="catalogFilters"></span>
         </section>
 

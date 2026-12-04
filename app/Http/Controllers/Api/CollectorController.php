@@ -19,6 +19,8 @@ class CollectorController extends Controller
             'configured' => filled(config('services.youtube.key')),
             'youtubeConfigured' => filled(config('services.youtube.key')),
             'interval' => config('services.youtube.collector_interval'),
+            'trustedChannelCount' => count((array) config('services.youtube.trusted_channel_ids', [])),
+            'minimumChannelSubscribers' => config('services.youtube.minimum_channel_subscribers'),
             'latest' => CollectorRun::query()
                 ->where('source', 'YouTube')
                 ->latest('id')

@@ -6,6 +6,11 @@ return [
         'key' => env('YOUTUBE_API_KEY'),
         'collector_interval' => env('COLLECTOR_INTERVAL', '0 */6 * * *'),
         'admin_token' => env('ADMIN_COLLECTOR_TOKEN'),
+        'trusted_channel_ids' => array_values(array_filter(array_map(
+            'trim',
+            explode(',', (string) env('YOUTUBE_TRUSTED_CHANNEL_IDS', '')),
+        ))),
+        'minimum_channel_subscribers' => (int) env('YOUTUBE_MIN_CHANNEL_SUBSCRIBERS', 10000),
     ],
 
     /*

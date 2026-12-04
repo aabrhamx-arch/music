@@ -26,6 +26,9 @@ class Song extends Model
         'published_at',
         'channel_id',
         'channel_title',
+        'channel_subscriber_count',
+        'channel_tier',
+        'catalog_era',
         'status',
         'collection_method',
         'contributor_name',
@@ -42,6 +45,7 @@ class Song extends Model
             'regions' => 'array',
             'traditions' => 'array',
             'reviewed_at' => 'datetime',
+            'channel_subscriber_count' => 'integer',
         ];
     }
 }
