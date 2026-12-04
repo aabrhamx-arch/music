@@ -8,7 +8,7 @@ return [
         'admin_token' => env('ADMIN_COLLECTOR_TOKEN'),
         'trusted_channel_ids' => array_values(array_filter(array_map(
             'trim',
-            explode(',', (string) env('YOUTUBE_TRUSTED_CHANNEL_IDS', '')),
+            explode(',', (string) env('YOUTUBE_TRUSTED_CHANNEL_IDS', 'UC64oVzupiFNBQ5wYYAqxXDg')),
         ))),
         'minimum_channel_subscribers' => (int) env('YOUTUBE_MIN_CHANNEL_SUBSCRIBERS', 10000),
     ],
