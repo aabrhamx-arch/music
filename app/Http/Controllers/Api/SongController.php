@@ -59,7 +59,7 @@ class SongController extends Controller
             'artist' => $song->artist,
             'album' => $song->album,
             'language' => $song->language,
-            'country' => 'Ethiopia',
+            'country' => $song->country,
             'youtube_video_id' => $song->youtube_video_id,
             'channel_id' => $song->channel_id,
             'channel_title' => $song->channel_title,

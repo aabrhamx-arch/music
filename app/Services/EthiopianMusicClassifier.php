@@ -4,6 +4,18 @@ namespace App\Services;
 
 class EthiopianMusicClassifier
 {
+    public function isEthiopianMusic(string $text, ?string $channelCountry = null): bool
+    {
+        $matchesEthiopianMusic = preg_match('/\bethiop(?:ia|ian)\b|\bethio[\s-]?jazz\b|\bamharic\b|አማርኛ|\bafaan\s+orom(?:oo)?\b|\borom(?:o|oo)\b|\boromia\b|\bamhara\b|\btigray\b|\bsidama\b|\bwolayta\b|\bwolaita\b|\bgurage\b|\bgedeo\b|\bhadiya\b|\bharari\b|\bkonso\b|\bbenishangul\b|\bgambella\b/u', mb_strtolower($text)) === 1;
+
+        if ($matchesEthiopianMusic) {
+            return true;
+        }
+
+        return strtoupper((string) $channelCountry) === 'ET'
+            && preg_match('/\p{Ethiopic}/u', $text) === 1;
+    }
+
     /**
      * @return array{
      *     language: string,

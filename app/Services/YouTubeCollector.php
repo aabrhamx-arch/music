@@ -50,6 +50,7 @@ class YouTubeCollector
      *     inserted: int,
      *     duplicates: int,
      *     skippedUntrusted: int,
+     *     skippedNonEthiopian: int,
      *     failedQueries: array<int, array{term: string, error: string}>
      * }
      */
@@ -66,6 +67,7 @@ class YouTubeCollector
         $duplicates = 0;
         $inserted = 0;
         $skippedUntrusted = 0;
+        $skippedNonEthiopian = 0;
         $failedQueries = [];
 
         foreach ($searches as $search) {
@@ -130,6 +132,24 @@ class YouTubeCollector
             $snippet = $candidate['snippet'];
             $channelId = (string) data_get($snippet, 'channelId', '');
             $channel = $channels[$channelId] ?? [];
+            $channelTitle = data_get($channel, 'snippet.title')
+                ?: data_get($snippet, 'channelTitle', 'Unknown artist / channel');
+            $channelCountry = (string) data_get($channel, 'snippet.country', '');
+            $isTrustedChannel = in_array($channelId, $trustedChannelIds, true);
+
+            $sourceText = implode(' ', [
+                data_get($snippet, 'title', ''),
+                data_get($snippet, 'description', ''),
+                $channelTitle,
+                data_get($channel, 'snippet.description', ''),
+            ]);
+
+            if (! $isTrustedChannel && ! $this->classifier->isEthiopianMusic($sourceText, $channelCountry)) {
+                $skippedNonEthiopian++;
+
+                continue;
+            }
+
             $subscriberCount = $this->subscriberCount($channel);
             $channelTier = $this->channelTier($channelId, $subscriberCount, $trustedChannelIds, $minimumSubscribers);
 
@@ -139,8 +159,6 @@ class YouTubeCollector
                 continue;
             }
 
-            $channelTitle = data_get($channel, 'snippet.title')
-                ?: data_get($snippet, 'channelTitle', 'Unknown artist / channel');
             $classificationText = implode(' ', [
                 data_get($snippet, 'title', ''),
                 $channelTitle,
@@ -209,6 +227,7 @@ class YouTubeCollector
             'inserted' => $inserted,
             'duplicates' => $duplicates,
             'skippedUntrusted' => $skippedUntrusted,
+            'skippedNonEthiopian' => $skippedNonEthiopian,
             'failedQueries' => $failedQueries,
         ];
     }

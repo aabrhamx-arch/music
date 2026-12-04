@@ -163,7 +163,7 @@ async function loadPendingQueue(token){
 async function runCollector(token){
   if(!token){toast("Enter the admin token first.");return;}
   sessionStorage.setItem("ethioAdminToken",token);
-  try{const result=await apiRequest("/api/collector/run",{method:"POST",headers:{"x-admin-token":token}});const collection=result.sources?.youtube||{};const failures=(collection.failedQueries||[]).length+(collection.error?1:0);const skipped=Number(collection.skippedUntrusted||0);toast(`Collection finished: ${result.inserted} new, ${result.duplicates} duplicate.${skipped?` ${skipped} low-trust result(s) skipped.`:""}${failures?` ${failures} YouTube lookup(s) failed; check the server output.`:""}`);await loadPendingQueue(token);await loadCollectorStatus();}
+  try{const result=await apiRequest("/api/collector/run",{method:"POST",headers:{"x-admin-token":token}});const collection=result.sources?.youtube||{};const failures=(collection.failedQueries||[]).length+(collection.error?1:0);const skipped=Number(collection.skippedUntrusted||0);const nonEthiopian=Number(collection.skippedNonEthiopian||0);toast(`Collection finished: ${result.inserted} new, ${result.duplicates} duplicate.${skipped?` ${skipped} low-trust result(s) skipped.`:""}${nonEthiopian?` ${nonEthiopian} non-Ethiopian result(s) filtered.`:""}${failures?` ${failures} YouTube lookup(s) failed; check the server output.`:""}`);await loadPendingQueue(token);await loadCollectorStatus();}
   catch(error){toast(error.message);}
 }
 async function reviewSong(button){
